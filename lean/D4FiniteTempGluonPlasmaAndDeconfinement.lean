@@ -1,5 +1,5 @@
 /-
-  Cycle #16 (ARR-2026-4A11NRWDF7PRNQY1) — Standalone Zero-Import Lean 4.36.0 Proof
+  Cycle #16 (ARR-2026-21TDKHVEXV8S1A72) — Standalone Zero-Import Lean 4.36.0 Proof
   Finite-Temperature 4D D4 Gluon Plasma: Exact 5/8 Optical-Mode Screening,
   Zero Gluon Birefringence, Bernoulli Weiss-GPY Potential, and Z_N Deconfinement.
 

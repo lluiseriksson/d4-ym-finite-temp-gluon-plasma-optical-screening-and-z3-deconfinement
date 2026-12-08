@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generate publication-quality Figures 1-4 (PDF + 300-DPI PNG) for Cycle #16:
-ARR-2026-4A11NRWDF7PRNQY1 — Finite-Temperature 4D D4 Gluon Plasma & Z_3 Deconfinement.
+ARR-2026-21TDKHVEXV8S1A72 — Finite-Temperature 4D D4 Gluon Plasma & Z_3 Deconfinement.
 """
 
 from __future__ import annotations

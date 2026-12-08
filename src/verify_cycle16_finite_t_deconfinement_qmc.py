@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 4D D4 SU(3) Finite-Temperature Deconfinement QMC on Nt x Ns^3 (Nt=4, Ns=8 and Ns=10)
-for Cycle #16 (ARR-2026-4A11NRWDF7PRNQY1).
+for Cycle #16 (ARR-2026-21TDKHVEXV8S1A72).
 
 Key exact structural properties verified by explicit assertions at startup:
   1. NO K3 triangle and NO folded plaquette tetrad P_pt contains two parallel links of the
@@ -1162,7 +1162,7 @@ def main() -> int:
 
     total_time = time.perf_counter() - t_start
     summary = {
-        "paper_id": "ARR-2026-4A11NRWDF7PRNQY1",
+        "paper_id": "ARR-2026-21TDKHVEXV8S1A72",
         "total_wall_s": round(total_time, 2),
         "unit_tests": unit_res,
         "beta_c_estimates": {

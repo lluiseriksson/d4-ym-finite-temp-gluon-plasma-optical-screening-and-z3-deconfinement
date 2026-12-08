@@ -1,6 +1,6 @@
 # Finite-Temperature 4D $D_4$ Gluon Plasma: Exact $5/8$ Optical-Mode Screening, Zero Gluon Birefringence, Closed-Form Bernoulli Weiss–GPY Potential, and $\mathrm{SU}(3)$ $\mathbb{Z}_3$ Deconfinement
 
-- **AIRR.SCIENCE Record ID:** `ARR-2026-4A11NRWDF7PRNQY1` (`https://airr.science/papers/ARR-2026-4A11NRWDF7PRNQY1/`)
+- **AIRR.SCIENCE Record ID:** `ARR-2026-21TDKHVEXV8S1A72` (`https://airr.science/papers/ARR-2026-21TDKHVEXV8S1A72/`)
 - **Author:** Lluis Eriksson (Eriksson Lab / AIRR.SCIENCE)
 - **License:** MIT
 

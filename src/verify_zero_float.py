@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Exact zero-float symbolic verification suite (10/10 certificates) for Cycle #16:
-ARR-2026-4A11NRWDF7PRNQY1 — Finite-Temperature 4D D4 Gluon Plasma:
+ARR-2026-21TDKHVEXV8S1A72 — Finite-Temperature 4D D4 Gluon Plasma:
   - Alternating 3D FCC time slices, even-Nt quantization & OEIS A002896 zigzag Polyakov loops
   - Exact Z_N center symmetry & 1-loop mixed-action universality across all w in R
   - Exact 4D D4 scalar on-shell dispersion E_scal(t*n) = t + ((e2 - e3)/60) t^5 + O(t^7)
@@ -1542,7 +1542,7 @@ def main() -> int:
     ]
     all_passed = all(c["passed"] for c in certs)
     report = {
-        "paper_id": "ARR-2026-4A11NRWDF7PRNQY1",
+        "paper_id": "ARR-2026-21TDKHVEXV8S1A72",
         "certificates_passed": sum(1 for c in certs if c["passed"]),
         "certificates_total": len(certs),
         "all_passed": all_passed,

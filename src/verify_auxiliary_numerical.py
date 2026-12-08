@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Independent float64 numerical verification for Cycle #16 (ARR-2026-4A11NRWDF7PRNQY1):
+Independent float64 numerical verification for Cycle #16 (ARR-2026-21TDKHVEXV8S1A72):
   1. Direct 12x12 midpoint-gauge Hessian on-shell dispersion E_1(t*n), E_2(t*n) across
      24 random 3D unit directions n in S^2:
        - confirms zero gluon birefringence |E_1 - E_2| / t^5 < 1e-6
@@ -529,7 +529,7 @@ def main() -> int:
                 assert r["abs_err_vs_asym"] < 0.002, f"GPY mismatch at Nt={Nt}, x={r['x']}: {r}"
 
     out = {
-        "paper_id": "ARR-2026-4A11NRWDF7PRNQY1",
+        "paper_id": "ARR-2026-21TDKHVEXV8S1A72",
         "birefringence_and_optical_screening": biref_res,
         "stefan_boltzmann_pressure": sb_table,
         "weiss_gpy_potential": gpy_results,
