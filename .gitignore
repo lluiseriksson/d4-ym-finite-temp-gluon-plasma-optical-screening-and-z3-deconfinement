@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+artifacts/libd4su3.so
+artifacts/qmc_chains/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc

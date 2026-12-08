@@ -1,0 +1,389 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Finite-Temperature 4D D4 Gluon Plasma: Exact 5/8 Optical-Mode Screening, Zero Gluon Birefringence, Bernoulli Weiss-GPY Potential, and Z3 Deconfinement},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\ReTr}{\mathrm{Re}\,\mathrm{Tr}}
+\newcommand{\Hord}{H_{\mathrm{ord}}}
+
+\title{\textbf{Finite-Temperature 4D $D_4$ Gluon Plasma: Exact $5/8$ Optical-Mode Screening, Zero Gluon Birefringence, Closed-Form Bernoulli Weiss--GPY Potential, and $\SU(3)$ $\ZZ_3$ Deconfinement}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, Eriksson Lab / AIRR.SCIENCE\\
+\small Record ID: \texttt{ARR-2026-4A11NRWDF7PRNQY1}}
+
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish the exact finite-temperature geometry, one-loop gluon-plasma thermodynamics, and non-perturbative $\SU(3)$ deconfinement transition of four-dimensional $D_4$ ($F_4$) lattice Yang--Mills theory, backed by a zero-import Lean~4.36.0 proof ($10/10$ theorems, zero \texttt{sorry}, zero \texttt{native\_decide}, standard core axioms only), an AST-audited zero-float SymPy certificate suite ($10/10$ certificates), independent \texttt{float64} determinant checks, and 4D $\SU(3)$ Cabibbo--Marinari Monte Carlo simulations on $4\times 8^3$ and $4\times 10^3$ lattices.
+Because $D_4$ has no straight temporal root $(1,0,0,0)$, its $6$ forward temporal roots form a regular 3D octahedron linking alternating 3D face-centered cubic slices $A_3^{(0)} \sqcup A_3^{(1)} = \ZZ^3$; straight periodic boundary conditions therefore quantize the temporal extent to even $N_t = 2m$, and minimal closed zigzag Polyakov loops are enumerated by OEIS~A002896 ($6, 90, 1860, 44730$ for $N_t = 2, 4, 6, 8$), splitting at $N_t=2$ as $\mathbf{6}_{\mathrm{oct}} = A_1^+ \oplus E^+ \oplus T_1^-$ under $O_h$.
+We prove exact $\ZZ_N$ center invariance for every member of the mixed triangle--folded-plaquette family $S_w = w S_{K_3} + \frac{1-w}{3} S_{\mathrm{pt}}$ ($w \in \RR$) and exact one-loop universality across all $w$ via $H_{\mathrm{pt}}(q) \equiv 3 H_{K_3}(q)$.
+Integrating out the $8$ optical link modes of the $12$-link $D_4$ Hessian through an exact symbolic $12\times 12 \to 4\times 4$ Schur complement in $\QQ[n_1,n_2,n_3]/(n_1^2+n_2^2+n_3^2-1)$, we discover two exact phenomena: (i)~\emph{zero on-shell gluon birefringence} through $O(a^4|\vec{k}|^5)$ along every spatial direction $\hat{n}\in S^2$ (contrasting with the $\ZZ^4$ tree-level Symanzik $1\times 2$ action, which exhibits non-zero $O(a^4|\vec{k}|^5)$ polarization splitting); and (ii)~\emph{exact $5/8$ ($62.5\%$) optical-mode screening} of the scalar dispersion residual, yielding $E_{\mathrm{gluon}}^{D_4}(t\hat{n}) = t + \frac{e_2-e_3}{160}t^5 + O(t^7) = t + \frac{3}{8}(E_{\mathrm{scal}}^{D_4}(t\hat{n})-t) + O(t^7)$.
+Consequently, the one-loop $D_4$ gluon-plasma Stefan--Boltzmann pressure satisfies $p_{\mathrm{gluon}}^{D_4}(N_t)/p_{\mathrm{SB}} = 1 - \frac{\pi^4}{35 N_t^4} + O(N_t^{-6})$ for all $w\in\RR$---asymptotically $\frac{131}{72}\approx 1.82\times$ smaller than $\ZZ^4$ Symanzik $1\times 2$ ($-\frac{131\pi^4}{2520 N_t^4}$) and yielding $p_{\mathrm{gluon}}^{D_4}(4)/p_{\mathrm{SB}} = 0.99366$ ($-0.634\%$ error, $59.6\times$ smaller than $\ZZ^4$ Wilson $+37.78\%$ and $11.3\times$ smaller than $\ZZ^4$ Symanzik $1\times 2$ $-7.17\%$) at $N_t=4$ using only $3$-link $K_3$ triangles.
+In a Polyakov-loop background $A_0 = \frac{2\pi x}{N_t}\mathrm{diag}(\dots)$ ($u = x(1-x)$), the one-loop Weiss--Gross--Pisarski--Yaffe (GPY) potential obeys the closed-form Bernoulli law $V_{\mathrm{GPY}}^{D_4}(x;N_t)/V_{\mathrm{cont}}(x) = 1 - \frac{\pi^4(2+4u+3u^2)}{105 N_t^4} + O(N_t^{-6})$.
+Finally, conflict-free 4D $\SU(3)$ Monte Carlo simulations measuring the exact $90$-path OEIS~A002896 octahedral Polyakov loop $W_{90}$ confirm sharp spontaneous $\ZZ_3$ center breaking (three-lobed complex phase distribution aligned with $\arg W_{90}\in\{0,\pm 2\pi/3\}$) at $\beta_c(N_t=4, w=1) = 3.515 \pm 0.030$ ($\beta_{\mathrm{cont},c} = 7.03 \pm 0.06$; $4\times 10^3$ check $3.514 \pm 0.030$) and $\beta_c(N_t=4, w^*=2/3) = 3.658 \pm 0.030$ ($\beta_{\mathrm{cont},c} = 7.32 \pm 0.06$), whose shift $\Delta\beta_c = +0.144 \pm 0.042$ quantitatively matches the zero-temperature string-tension scale shift $\Delta\beta_{T=0} \approx +0.150$ and brackets the continuum $\SU(3)$ deconfinement benchmark $T_c/\sqrt{\sigma} \approx 0.629$.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Lattice formulations of four-dimensional Yang--Mills theory on the hypercubic lattice $\ZZ^4$ suffer from severe $O(a^2) = O(1/N_t^2)$ rotational and thermodynamic cutoff artifacts at finite temperature. In the free Stefan--Boltzmann limit, the standard Wilson plaquette action overshoots the continuum gluon-plasma pressure by $+37.8\%$ at $N_t = 4$ and $+13.2\%$ at $N_t = 6$ (infinite spatial volume) due to its leading $+8\pi^2/(21 N_t^2)$ dispersion artifact~\cite{Beinlich1996}. Eliminating this $O(1/N_t^2)$ error on $\ZZ^4$ requires adding extended $1\times 2$ Symanzik rectangles (and for higher accuracy, $2\times 2$ or $1\times 3$ loops), which enlarges the temporal interaction range and complicates transfer-matrix positivity.
+
+The four-dimensional $D_4$ ($F_4$) root lattice~\cite{Celmaster1982,Celmaster1984,Neuberger1987}, whose Weyl group $W(F_4)$ of order $1{,}152$ enforces exact fourth-order rotational isotropy ($O(a^2)$ artifacts vanish automatically by symmetry), offers a fundamentally different route using strictly nearest-neighbor $3$-link $K_3$ triangles. While zero-temperature $D_4$ properties---including Balaban renormalization-group fluctuation gaps, Symanzik-optimal $w^*=2/3$ mixing, and $O(a^4)$-isotropic clover topology---have been formalized recently~\cite{ErikssonC13,ErikssonC15}, the \emph{finite-temperature} geometry, gluon-plasma thermodynamics, Weiss--Gross--Pisarski--Yaffe (GPY) effective potential~\cite{Weiss1981,GPY1981}, and non-perturbative $\SU(3)$ $\ZZ_3$ deconfinement transition~\cite{SvetitskyYaffe1982} on 4D $D_4$ have remained unexplored.
+
+In this work we resolve the finite-temperature structure of 4D $D_4$ lattice Yang--Mills theory from exact combinatorics and representation theory through symbolic one-loop perturbation theory and non-perturbative $\SU(3)$ Monte Carlo simulation. Remarkably, we find that the $8$ non-acoustic ``optical'' link degrees of freedom unique to the $12$-link $D_4$ lattice do not merely decouple at $O(a^2)$: their exact Schur-complement integration \emph{screens} the $O(a^4|\vec{k}|^5)$ scalar dispersion residual by an exact rational factor of $5/8$ ($62.5\%$) while preserving exact two-fold transverse polarization degeneracy (zero gluon birefringence) across the entire unit sphere $S^2$.
+
+\paragraph{Verification Architecture and Epistemic Scope.}
+Every analytical result in Sections~\ref{sec:geometry}--\ref{sec:gpy} is verified with an explicit, facade-free division of labor across two independent formal layers:
+(1)~\texttt{src/\allowbreak verify\_\allowbreak zero\_\allowbreak float.py} executes $10/10$ strictly exact rational and symbolic polynomial certificates in SymPy over $\QQ$ (audited by its own AST zero-float self-check \texttt{cert\_10}), including the universal $S^2$ symbolic Schur-complement proof over $\QQ[n_1,n_2,n_3]/(n_1^2+n_2^2+n_3^2-1)$ and the continuum Bose--Einstein $\zeta(2k)$/polylogarithm $\mathrm{Li}_{2k}$ thermal integrals;
+(2)~\texttt{lean/\allowbreak D4FiniteTemp\allowbreak GluonPlasma\allowbreak AndDeconfinement.lean} provides a standalone zero-import Lean~4.36.0 formalization ($10/10$ theorems, zero \texttt{sorry}, zero \texttt{native\_decide}, built with \texttt{-DwarningAsError=true}, depending only on the standard core axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}), proving directly from \texttt{d4PosRoots}, \texttt{k3Loops}, and \texttt{ptLoops} inside Lean's kernel all root-slice combinatorics, OEIS~A002896/$O_h$ representation splits, the \emph{all-momentum} midpoint-Fourier identity $H_{\mathrm{pt}}(q)\equiv 3H_{K_3}(q)$, universal $D_4$ scalar dispersion moments ($S_2=S_4=0$, $S_6=72(r^2 e_2-e_3)$), the direct $12\times 12\to 4\times 4$ Schur complement on the $6$ unisolvent Pythagorean quadruples (with explicit $3\times 3$ Vandermonde determinant), the first-principles $\ZZ^4$ Symanzik $1\times 2$ kinetic matrix birefringence and universal $O_h$ degree-$8$ trace identity, the universal Bernoulli $B_4,B_6,B_8$ factorizations, and Svetitsky--Yaffe 3D FCC coordination.
+Independent \texttt{float64} Brillouin-zone determinant evaluations (\texttt{src/\allowbreak verify\_\allowbreak auxiliary\_\allowbreak numerical.py}) corroborate the asymptotic laws at finite $N_t \in \{2,4,6,8\}$, and non-perturbative 4D $\SU(3)$ QMC simulations (\texttt{src/\allowbreak verify\_\allowbreak cycle16\_\allowbreak finite\_t\_\allowbreak deconfinement\_qmc.py}) directly map the finite-volume $\ZZ_3$ deconfinement transition on $4\times 8^3$ and $4\times 10^3$ lattices. All finite-volume QMC estimates are reported with blocked jackknife uncertainties and explicit finite-size caveats.
+
+\section{Alternating 3D FCC Time Slices, Even-\texorpdfstring{$N_t$}{Nt} Quantization, and Octahedral Polyakov Loops}
+\label{sec:geometry}
+
+Realize the 4D $D_4$ lattice in coordinate units ($a_{\mathrm{coord}} = 1$, root length $a_{\mathrm{root}} = \sqrt{2}$) as
+\begin{equation}
+  D_4 = \bigl\{(t, x_1, x_2, x_3) \in \ZZ^4 : t + x_1 + x_2 + x_3 \equiv 0 \pmod{2}\bigr\},
+\end{equation}
+with $24$ nearest-neighbor root vectors $\Phi(D_4) = \{\pm \hat{e}_\mu \pm \hat{e}_\nu : 0 \le \mu < \nu \le 3\}$ and $12$ positive link directions $\Phi^+(D_4)$.
+
+\begin{theorem}[Alternating 3D FCC Slices and Even-$N_t$ Quantization; \texttt{thm01}, \texttt{cert\_01}]
+\label{thm:slices}
+Under the temporal coordinate $e_0$, the $24$ roots of $D_4$ partition strictly into:
+\begin{enumerate}
+  \item $6$ forward temporal roots ($e_0 = +1$): $\{(1,\pm 1,0,0), (1,0,\pm 1,0), (1,0,0,\pm 1)\}$, whose spatial projections form the $6$ vertices of a regular 3D octahedron;
+  \item $6$ backward temporal roots ($e_0 = -1$): negatives of the forward set;
+  \item $12$ purely spatial roots ($e_0 = 0$): $\{(0,\pm 1,\pm 1,0), (0,\pm 1,0,\pm 1), (0,0,\pm 1,\pm 1)\}$, which form the root system of the 3D face-centered cubic (FCC) lattice $A_3$.
+\end{enumerate}
+No straight temporal root $(1,0,0,0)$ exists in $D_4$. Consecutive time slices alternate between shifted 3D FCC sublattices $A_3^{(0)}$ (even spatial sum) and $A_3^{(1)}$ (odd spatial sum) with $A_3^{(0)} \sqcup A_3^{(1)} = \ZZ^3$. Straight periodic boundary conditions $(t+N_t, \vec{x}) \sim (t, \vec{x})$ preserve $D_4$ parity if and only if $N_t = 2m$ is even; odd $N_t$ requires screw-periodic boundary conditions $(t+N_t, \vec{x}+\hat{e}_i) \sim (t, \vec{x})$. Moreover, every spatial neighbor pair in $A_3^{(0)}$ shares exactly $2$ common forward neighbors in $A_3^{(1)}$.
+\end{theorem}
+
+Because there is no straight temporal link, the minimal closed temporal loop winding once around a finite-temperature box with even $N_t = 2m$ is an \emph{octahedral zigzag Polyakov loop} advancing $+1$ in Euclidean time at each step while executing a closed $2m$-step walk on the $6$ octahedral displacements $\{\pm \hat{e}_1, \pm \hat{e}_2, \pm \hat{e}_3\}$.
+
+\begin{theorem}[OEIS A002896 Polyakov Enumeration and $O_h$ Irrep Split; \texttt{thm02}, \texttt{cert\_02}]
+\label{thm:polyakov}
+For even $N_t = 2m$, the exact number of minimal $N_t$-link closed octahedral zigzag Polyakov loops based at a spatial site $\vec{x} \in A_3^{(0)}$ is given by the 3D simple-cubic return-walk sequence (OEIS~A002896):
+\begin{equation}
+  N_{\mathrm{oct}}(2m) = \sum_{a+b+c=m} \frac{(2m)!}{(a!\,b!\,c!)^2},
+  \qquad N_{\mathrm{oct}}(2,4,6,8,10) = (6,\, 90,\, 1860,\, 44730,\, 1172556),
+\end{equation}
+while $N_{\mathrm{oct}}(2m+1) = 0$. At $N_t = 2$, the $6$-dimensional permutation representation $\mathbf{6}_{\mathrm{oct}}$ spanned by the $6$ minimal $2$-link loops decomposes under the $48$-element octahedral point group $O_h$ into three multiplicity-one irreps:
+\begin{equation}
+  \mathbf{6}_{\mathrm{oct}} = A_1^+ \oplus E^+ \oplus T_1^- \qquad (1 + 2 + 3 = 6),
+\end{equation}
+with unique $O_h$-invariant trace mode $A_1^+$. At $N_t = 4$, the $90$ minimal loops decompose by their $t=2$ spatial displacement into $1\cdot 6^2 + 12\cdot 2^2 + 6\cdot 1^2 = 36 + 48 + 6 = 90$ paths, allowing exact $O(N_{\mathrm{sites}})$ computation of the fully $O_h$-symmetric ($A_1^+$) $90$-path Polyakov operator $W_{90}(\vec{x})$.
+\end{theorem}
+
+\section{Exact \texorpdfstring{$\ZZ_N$}{ZN} Center Symmetry and One-Loop Mixed-Action Universality}
+\label{sec:center}
+
+Consider the one-parameter family of gauge-invariant $D_4$ actions combining the $32$ unique $3$-link $K_3$ triangles per site and the $72$ unique $4$-link folded plaquette tetrads $\mathcal{P}_{\mathrm{pt}}$ (the $3$ Hamiltonian $4$-cycles inside each of the $24$ $K_4$ tetrahedra per site):
+\begin{equation}
+  S_w[U] = \beta \sum_{x \in D_4} \left[
+    w \sum_{\triangle \in K_3(x)} \left(1 - \frac{1}{N}\ReTr\,U_\triangle\right)
+    + \frac{1-w}{3} \sum_{\diamond \in \mathcal{P}_{\mathrm{pt}}(x)} \left(1 - \frac{1}{N}\ReTr\,U_\diamond\right)
+  \right],
+  \qquad w \in \RR,
+  \label{eq:mixed_action}
+\end{equation}
+which includes the pure $K_3$ action ($w=1$) and the Symanzik-optimal $O(a^4)$ mixed action ($w^* = 2/3$)~\cite{ErikssonC13,ErikssonC14,ErikssonC15}. Because $V_{\mathrm{site}} = 2$ and $\sum_{\triangle\in 32} A_{\mu\nu}(\triangle)^2 = 4$ on every coordinate plane~\cite{ErikssonC14}, continuum matching uniquely identifies $\beta = N/g_0^2 = \frac{1}{2}\beta_{\mathrm{cont}}$ (so $\beta_{\mathrm{cont}} \equiv 2N/g_0^2 = 6/g_0^2 = 2\beta$ for $\SU(3)$) uniformly for all $w\in\RR$.
+
+\begin{theorem}[Exact $\ZZ_N$ Center Symmetry, Parallelizability, and One-Loop Universality; \texttt{thm03}, \texttt{cert\_03}]
+\label{thm:center}
+Let a global $\ZZ_N$ center transformation multiply every forward temporal link crossing the slice cut $t_0 \to t_0+1$ by $z \in \ZZ_N \subset \SU(N)$ (and its inverse by $z^{-1}$). Then:
+\begin{enumerate}
+  \item Every one of the $32$ elementary $K_3$ triangles and every one of the $72$ folded plaquette tetrads has net temporal-cut winding number identically $0$ across all base time slices $t_0$, so $S_w[U]$ is strictly $\ZZ_N$-invariant for all $w \in \RR$.
+  \item Every minimal octahedral zigzag Polyakov loop of length $N_t = 2m$ crosses $t_0 \to t_0+1$ with net winding $+1$, so $W_{90} \mapsto z\,W_{90}$ and $L_{6\text{-zig}} \mapsto z\,L_{6\text{-zig}}$ transform with exact center charge $+1$.
+  \item No $K_3$ triangle and no folded plaquette tetrad contains two links of the same root direction $j \in \{0,\dots,11\}$; consequently, updating all $N_{\mathrm{sites}}$ links of direction $j$ simultaneously in Cabibbo--Marinari heatbath or overrelaxation is strictly conflict-free for all $w\in\RR$.
+  \item In midpoint gauge, the exact $12\times 12$ quadratic momentum-space Hessians satisfy the matrix identity
+  \begin{equation}
+    H_{\mathrm{pt}}(q) \equiv 3\,H_{K_3}(q) \eqqcolon \Hord(q) \qquad \forall q \in [-\pi,\pi)^4,
+  \end{equation}
+  so the normalized one-loop quadratic action $\widehat{H}_w(q) = w H_{K_3}(q) + \frac{1-w}{3} H_{\mathrm{pt}}(q) \equiv H_{K_3}(q)$ is identically independent of $w$. All one-loop gluon-plasma thermodynamics (Stefan--Boltzmann pressure and Weiss--GPY potential) are therefore strictly universal across the entire family $w\in\RR$.
+\end{enumerate}
+\end{theorem}
+
+\section{Exact \texorpdfstring{$5/8$}{5/8} Optical-Mode Screening and Zero Gluon Birefringence}
+\label{sec:screening}
+
+We first establish the baseline on-shell dispersion of a massless scalar field on 4D $D_4$. The normalized scalar Laplacian $\Delta_{D_4}(q) = \frac{1}{3}\sum_{j=1}^{12}(1-\cos(q\cdot e_j)) = q^2 + O(q^4)$ is strictly linear in $\cos q_0$:
+\begin{equation}
+  \Delta_{D_4}(q_0, \vec{q}) = A(\vec{q}) - B(\vec{q})\cos q_0,
+  \quad
+  A(\vec{q}) = 4 - \frac{2}{3}\sum_{1\le a<b\le 3}\cos q_a \cos q_b,
+  \quad
+  B(\vec{q}) = \frac{2}{3}\sum_{a=1}^3 \cos q_a.
+\end{equation}
+For $\vec{q} = t\hat{n}$ ($|\hat{n}|=1$), let $e_2 = n_1^2 n_2^2 + n_1^2 n_3^2 + n_2^2 n_3^2$ and $e_3 = n_1^2 n_2^2 n_3^2$.
+
+\begin{theorem}[Scalar On-Shell Dispersion on $D_4$ vs $\ZZ^4$; \texttt{thm04}, \texttt{cert\_04}]
+\label{thm:scalar_disp}
+Solving $\Delta_{D_4}(i E, t\hat{n}) = 0$ yields the exact on-shell scalar dispersion
+\begin{equation}
+  E_{\mathrm{scal}}^{D_4}(t\hat{n}) = t + 0\cdot t^3 + \frac{e_2 - e_3}{60}\,t^5 + O(t^7),
+  \qquad e_2 - e_3 = (n_1^2+n_2^2)(n_1^2+n_3^2)(n_2^2+n_3^2) \ge 0,
+\end{equation}
+which vanishes through $O(t^6)$ along all three coordinate axes and has exact spherical average $\langle a_5^{\mathrm{scal}} \rangle_{S^2} = \frac{1}{60}\cdot\frac{4}{21} = \frac{1}{315}$. By contrast, the $\ZZ^4$ dispersion $E^{\ZZ^4}(t\hat{n}) = t - \frac{1-e_2}{12}t^3 + O(t^5)$ has non-vanishing $O(t^3)$ spherical average $\langle a_3^{\ZZ^4} \rangle_{S^2} = -\frac{1}{15}$.
+\end{theorem}
+
+For the $12$-link gauge field on $D_4$, the $12$-dimensional link fiber splits orthogonally at $q=0$ into the $4$-dimensional acoustic gauge sector $V_A = \mathrm{span}\{B_A\}$ ($(B_A)_{j\mu} = e_{j,\mu}$, $B_A^T B_A = 6 I_4$) and the $8$-dimensional massive optical sector $V_O = \ker(B_A^T)$, where $\Hord(0) = 36 P_O$ (\texttt{thm06}, \texttt{cert\_06}). Adding midpoint Feynman gauge fixing $M(q) = \Hord(q) + \alpha_{\mathrm{gf}}\, g(q) g(q)^T$ with $g_j(q) = 2\sin(q\cdot e_j/2)$ and $\alpha_{\mathrm{gf}} = 1/3$ ($c_{\mathrm{gauge}} = 12$ in basis $B_A$) yields an even cosine expansion $M(q) = M_0 + M_2(q) + M_4(q) + M_6(q) + O(q^8)$ whose exact $4\times 4$ acoustic Schur complement $S(q) = M_{AA} - M_{AO} M_{OO}^{-1} M_{OA} = S_2 + S_4 + S_6 + O(q^8)$ is given by
+\begin{align}
+  S_2 &= M_{AA,2} = 12\,q^2 I_4, \qquad
+  S_4 = M_{AA,4} - M_{AO,2} K M_{OA,2}, \\
+  S_6 &= M_{AA,6} - M_{AO,4} K M_{OA,2} - M_{AO,2} K M_{OA,4} + M_{AO,2} K M_{OO,2} K M_{OA,2},
+\end{align}
+with constant optical inverse $K = M_{OO,0}^{-1}$. Under analytic continuation to the on-shell contour $q_0 = iE$, $M(q)$ remains complex-symmetric ($M_{OA}(q) = M_{AO}(q)^T$, not Hermitian-conjugate); moreover, $S_6|_{V_\perp \times V_\perp}$ is strictly independent of the gauge-fixing parameter $\alpha_{\mathrm{gf}} > 0$ because fourth-order $D_4$ isotropy enforces $\sum_{j=1}^{12} e_{j,\mu}(q\cdot e_j)^3 = 6 q_\mu q^2 = 0$ on-shell, decoupling the gauge-fixing vector from physical transverse polarizations through $O(q^6)$.
+
+\begin{theorem}[Exact $5/8$ Optical-Mode Screening and Zero Gluon Birefringence; \texttt{thm05}, \texttt{cert\_05}]
+\label{thm:screening}
+Restricted to the massless shell $q_0 = i|\vec{q}|$ ($\vec{q} = t\hat{n}$, $|\hat{n}|=1$) and the $2$-dimensional physical transverse subspace $V_\perp(\hat{n}) = \{(0,\vec{v}) : \vec{v}\cdot\hat{n}=0\}$, the $4\times 4$ Schur complement of the $12$-link $D_4$ Yang--Mills Hessian satisfies identically in $\QQ[n_1,n_2,n_3]/(n_1^2+n_2^2+n_3^2-1)$:
+\begin{enumerate}
+  \item \textbf{Zero $O(t^3)$ error and longitudinal--transverse decoupling:} both $S_4|_{V_\perp\times V_\perp} \equiv 0$ and $S_4|_{V_{\mathrm{long}}\times V_\perp} \equiv 0$.
+  \item \textbf{Zero on-shell gluon birefringence through $O(t^5)$:} $S_6|_{V_\perp \times V_\perp} = \lambda_6(\hat{n})\,I_{V_\perp}$ is strictly proportional to the identity along every 3D direction $\hat{n}\in S^2$.
+  \item \textbf{Exact $5/8$ optical-mode screening:} both physical transverse gluon polarizations obey the identical on-shell dispersion
+  \begin{equation}
+    E_{\mathrm{gluon}}^{D_4}(t\hat{n}) = t + 0\cdot t^3 + \frac{e_2 - e_3}{160}\,t^5 + O(t^7)
+    = t + \frac{3}{8}\bigl(E_{\mathrm{scal}}^{D_4}(t\hat{n}) - t\bigr) + O(t^7),
+    \label{eq:gluon_disp}
+  \end{equation}
+  with exact spherical average $\langle a_5^{\mathrm{gluon}} \rangle_{S^2} = \frac{1}{840}$. Integrating out the $8$ optical link modes therefore cancels exactly $5/8 = 62.5\%$ of the $O(a^4|\vec{k}|^5)$ scalar lattice artifact.
+\end{enumerate}
+\end{theorem}
+
+By contrast, first-principles evaluation of the $\ZZ^4$ tree-level Symanzik $1\times 2$ gauge action ($c_0 = 5/3$, $c_1 = -1/12$) in \texttt{cert\_07} proves that its two transverse gluon polarizations \emph{split} at $O(t^5)$ (e.g., at $\hat{n} = (\frac{3}{5}, \frac{4}{5}, 0)$, the two polarization shifts are unequal), with polarization-averaged spherical mean $\langle a_5^{\mathrm{Sym}\,1\times 2} \rangle_{S^2} = \frac{131}{60480} \approx 2.166\times 10^{-3}$---larger than $\langle a_5^{\mathrm{gluon},D_4} \rangle_{S^2} = \frac{1}{840} \approx 1.190\times 10^{-3}$ by the exact factor $\frac{131}{72}$. Independent \texttt{float64} pole extraction across $24$ 3D directions (\texttt{src/verify\_auxiliary\_numerical.py}) confirms zero $D_4$ birefringence to $7.57\times 10^{-8}$ and exact $a_5$ agreement to $4.10\times 10^{-7}$ (Figure~\ref{fig:disp_sb}a).
+
+\section{Stefan--Boltzmann Pressure and Closed-Form Bernoulli Weiss--GPY Potential}
+\label{sec:gpy}
+
+For a massless bosonic dispersion $E(k\hat{n}) = k + a_{2m+1}(\hat{n}) k^{2m+1} + \dots$, expanding the thermal Bose--Einstein free energy $f(T) = T \int \frac{d^3k}{(2\pi)^3}\ln(1-e^{-E(k)/T})$ at $T = 1/N_t$ gives the leading cutoff shift in terms of Riemann zeta values,
+\begin{equation}
+  \frac{p(N_t)}{p_{\mathrm{SB}}} = 1 - \frac{\Gamma(2m+4)\zeta(2m+4)}{2\zeta(4)}\,\langle a_{2m+1} \rangle_{S^2}\,N_t^{-2m} + O(N_t^{-2m-2}),
+\end{equation}
+with $\Gamma(6)\zeta(6)/(2\zeta(4)) = \frac{40\pi^2}{7}$ ($m=1$) and $\Gamma(8)\zeta(8)/(2\zeta(4)) = 24\pi^4$ ($m=2$).
+
+\begin{theorem}[Gluon-Plasma Stefan--Boltzmann Pressure Laws; \texttt{thm07}, \texttt{cert\_07}]
+\label{thm:sb}
+The exact asymptotic finite-$N_t$ Stefan--Boltzmann pressure ratios are:
+\begin{align}
+  \ZZ^4\text{ Wilson}: \qquad &\frac{p(N_t)}{p_{\mathrm{SB}}} = 1 + \frac{8\pi^2}{21\,N_t^2} + O(N_t^{-4}) \approx 1 + \frac{3.7598}{N_t^2}, \\
+  \ZZ^4\text{ Symanzik }1{\times}2: \qquad &\frac{p(N_t)}{p_{\mathrm{SB}}} = 1 + 0\cdot N_t^{-2} - \frac{131\pi^4}{2520\,N_t^4} + O(N_t^{-6}) \approx 1 - \frac{5.0637}{N_t^4}, \\
+  4\text{D }D_4\text{ Scalar}: \qquad &\frac{p(N_t)}{p_{\mathrm{SB}}} = 1 + 0\cdot N_t^{-2} - \frac{8\pi^4}{105\,N_t^4} + O(N_t^{-6}) \approx 1 - \frac{7.4216}{N_t^4}, \\
+  4\text{D }D_4\text{ Gluon (all }w\in\RR\text{)}: \qquad &\frac{p(N_t)}{p_{\mathrm{SB}}} = 1 + 0\cdot N_t^{-2} - \frac{\pi^4}{35\,N_t^4} + O(N_t^{-6}) \approx 1 - \frac{2.7831}{N_t^4}.
+\end{align}
+\end{theorem}
+
+\begin{remark}[Zero-Mode Optical Determinant Constant; \texttt{thm06}, \texttt{cert\_06}]
+In finite-volume sums over the $D_4$ Brillouin zone ($N_{\mathrm{sites}} = \frac{1}{2} N_t N_s^3$ unique momenta modulo $(\pi,\pi,\pi,\pi)$, since $q \mapsto q + (\pi,\pi,\pi,\pi)$ is an exact symmetry of $D_4$), the acoustic zero mode $q=0$ still carries $8$ non-zero optical eigenvalues equal to $36$ ($\det'_{\mathrm{opt}} M(0) = 36^8 = 2{,}821{,}109{,}907{,}456$). Subtracting the smooth optical-to-acoustic difference $\Delta F(q) = \ln\det M(q) - 2\ln\Delta_{\mathrm{FP}}(q) - 2\ln\Delta_{D_4}(q) - C_{\mathrm{opt},0}$, where $C_{\mathrm{opt},0} = \ln(36^8 \cdot \frac{4}{3}\alpha_{\mathrm{gf}})$ (the $\alpha_{\mathrm{gf}}$-dependence cancels identically between $\ln\det M(q)$ and $C_{\mathrm{opt},0}$), eliminates any spurious $O(N_t^3/N_s^3)$ zero-mode drift in finite-volume evaluations.
+\end{remark}
+
+In a constant temporal Polyakov-loop background $A_0 = \frac{2\pi x}{N_t}\mathrm{diag}(\dots)$ ($x = \theta/(2\pi)\in(0,1)$, $u = x(1-x)\in(0,1/4]$), replacing $\zeta(2k)$ by $\mathrm{Re}\,\mathrm{Li}_{2k}(e^{2\pi i x}) = \frac{(-1)^{k-1}(2\pi)^{2k}}{2(2k)!} B_{2k}(x)$ and factoring the exact Bernoulli polynomial differences
+\begin{equation}
+  B_4(x) - B_4(0) = u^2, \quad
+  B_6(x) - B_6(0) = -\frac{1}{2}u^2(1+2u), \quad
+  B_8(x) - B_8(0) = \frac{1}{3}u^2(2+4u+3u^2)
+\end{equation}
+yields an exact closed-form thermal potential ratio where $u^2$ divides out identically.
+
+\begin{theorem}[Closed-Form Bernoulli Weiss--GPY Potential; \texttt{thm08}, \texttt{cert\_08}]
+\label{thm:gpy}
+For every adjoint root phase $x = \theta/(2\pi)\in(0,1)$ with $u = x(1-x)$, the one-loop lattice Weiss--GPY effective potential relative to the continuum potential $V_{\mathrm{cont}}(x) = \frac{2\pi^2 T^4}{3} u^2$ satisfies:
+\begin{align}
+  \frac{V_{\mathrm{GPY}}^{\ZZ^4}(x;N_t)}{V_{\mathrm{cont}}(x)} &= 1 + \frac{4\pi^2(1+2u)}{15\,N_t^2} + O(N_t^{-4}), \\
+  \frac{V_{\mathrm{GPY}}^{D_4}(x;N_t)}{V_{\mathrm{cont}}(x)} &= 1 + 0\cdot N_t^{-2} - \frac{\pi^4(2+4u+3u^2)}{105\,N_t^4} + O(N_t^{-6})
+  \qquad (\forall w \in \RR).
+  \label{eq:gpy_d4}
+\end{align}
+At the $\SU(2)$ center barrier $x = \frac{1}{2}$ ($u = \frac{1}{4}$), the $D_4$ coefficient is $-\frac{17\pi^4}{560 N_t^4} \approx -\frac{2.957}{N_t^4}$ (vs $+\frac{2\pi^2}{5 N_t^2} \approx +\frac{3.948}{N_t^2}$ on $\ZZ^4$); at the $\SU(3)$ barrier $x = \frac{1}{3}$ ($u = \frac{2}{9}$), it is $-\frac{82\pi^4}{2835 N_t^4} \approx -\frac{2.817}{N_t^4}$ (vs $+\frac{52\pi^2}{135 N_t^2} \approx +\frac{3.802}{N_t^2}$ on $\ZZ^4$).
+\end{theorem}
+
+Table~\ref{tab:sb_num} and Figures~\ref{fig:disp_sb}--\ref{fig:gpy} compare the exact infinite-spatial-volume ($N_s \to \infty$, symmetric cubic-Hermite \texttt{GL-24} 3D Brillouin-zone quadrature) determinant evaluations against Theorems~\ref{thm:sb} and~\ref{thm:gpy}.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Exact infinite-spatial-volume ($N_s \to \infty$, symmetric Hermite \texttt{GL-24} Brillouin-zone quadrature) Stefan--Boltzmann pressure ratios $p(N_t)/p_{\mathrm{SB}}$ and Weiss--GPY $\SU(3)$/$x=\frac{1}{3}$ and $\SU(2)$/$x=\frac{1}{2}$ potential ratios compared with the exact asymptotic laws of Theorems~\ref{thm:sb} and~\ref{thm:gpy}.}
+  \label{tab:sb_num}
+  \begin{tabular}{@{}ccccccccc@{}}
+    \toprule
+    $N_t$ & $D_4$ Gluon & Asym.\ $D_4$ & $D_4$ Scalar & $\ZZ^4$ Wilson & $\ZZ^4$ Sym.\ $1{\times}2$ & GPY $D_4$ ($\frac{1}{3}$) & GPY $D_4$ ($\frac{1}{2}$) & Asym.\ GPY ($\frac{1}{2}$) \\
+    \midrule
+    $2$ & $0.95769$ & $0.82606$ & $0.85601$ & $2.04527$ & $1.16384$ & --- & --- & --- \\
+    $4$ & $0.99366$ & $0.98913$ & $0.97895$ & $1.37778$ & $0.92834$ & $0.99358$ & $0.99328$ & $0.98845$ \\
+    $6$ & $0.99823$ & $0.99785$ & $0.99489$ & $1.13229$ & $0.99246$ & $0.99821$ & $0.99812$ & $0.99772$ \\
+    $8$ & $0.99938$ & $0.99932$ & $0.99828$ & $1.06598$ & $0.99829$ & $0.99938$ & $0.99935$ & $0.99928$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_dispersion_and_optical_screening.pdf}
+  \caption{(a)~Exact $O(a^4|\vec{k}|^5)$ on-shell dispersion coefficient $a_5(\hat{n})$ along $[100]\to[110]\to[111]\to[100]$ on $S^2$, illustrating the exact $5/8$ optical-mode screening of $D_4$ gluons relative to $D_4$ scalars, exact two-fold polarization degeneracy (zero birefringence) on $D_4$, and non-zero polarization splitting on $\ZZ^4$ Symanzik $1\times 2$. (b)~Stefan--Boltzmann pressure cutoff error $|p(N_t)/p_{\mathrm{SB}} - 1|$ vs $N_t$, comparing exact Brillouin-zone determinants against the asymptotic laws of Theorem~\ref{thm:sb}.}
+  \label{fig:disp_sb}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_weiss_gpy_polyakov_potential.pdf}
+  \caption{(a)~Normalized one-loop Weiss--GPY Polyakov-loop effective potential $V_{\mathrm{GPY}}(x;N_t)/V_{\mathrm{cont}}(x)$ for $N_t=4,6$: direct $12\times 12$ $D_4$ Brillouin-zone determinants agree closely with the closed-form Bernoulli law~\eqref{eq:gpy_d4} and dramatically outperform $\ZZ^4$ Wilson. (b)~Convergence of the deconfinement barrier error at the $\SU(3)$ ($x=1/3$) and $\SU(2)$ ($x=1/2$) center points.}
+  \label{fig:gpy}
+\end{figure}
+
+\section{Svetitsky--Yaffe 3D FCC Mapping and Non-Perturbative \texorpdfstring{$\SU(3)$}{SU(3)} QMC}
+\label{sec:qmc}
+
+\begin{proposition}[Svetitsky--Yaffe 3D FCC Effective Coordination and Scale Conversion; \texttt{thm09}, \texttt{cert\_09}]
+\label{prop:sy}
+In the strong-coupling effective spin reduction of $4$D $D_4$ at $N_t=2$, pairs of forward octahedral steps $(o_1, o_2)$ meeting at a shared $A_3^{(1)}$ site induce ferromagnetic $\ZZ_N$-symmetric Polyakov-loop couplings on the $3$D FCC spatial slice $A_3^{(0)}$ with nearest-neighbor coordination $z_{\mathrm{FCC}} = 12$ (multiplicity $2$ per link, double the simple-cubic coordination $z_{\mathrm{SC}} = 6$ of $\ZZ^4$) and $6$ next-nearest cubic couplings (multiplicity $1$). Because consecutive time slices are separated by $\Delta t = a_{\mathrm{coord}} = a_{\mathrm{root}}/\sqrt{2}$ while each $K_3$ triangle has side $a_{\mathrm{root}} = \sqrt{2}\,a_{\mathrm{coord}}$ and area $A_{K_3} = \frac{\sqrt{3}}{2}a_{\mathrm{coord}}^2$, the physical ratio $T_c/\sqrt{\sigma_{\mathrm{phys}}}$ relates to dimensionless lattice string tensions by
+\begin{equation}
+  \frac{T_c}{\sqrt{\sigma_{\mathrm{phys}}}} = \frac{1}{N_t \sqrt{\sigma_{\mathrm{coord}}(\beta_c)}} = \frac{\sqrt{2}}{N_t \sqrt{\sigma_{\mathrm{root}}(\beta_c)}}.
+  \label{eq:tc_scale}
+\end{equation}
+\end{proposition}
+
+By the Svetitsky--Yaffe universality conjecture~\cite{SvetitskyYaffe1982}, 4D $\SU(3)$ lattice Yang--Mills theory on $D_4$ therefore undergoes a weakly first-order $\ZZ_3$-breaking deconfinement transition in the 3D $3$-state Potts universality class. To observe this transition directly, we perform conflict-free vectorized 4D $\SU(3)$ Cabibbo--Marinari heatbath + overrelaxation Monte Carlo simulations~\cite{CabibboMarinari1982,KennedyPendleton1985} on $4\times 8^3$ ($1{,}024$ sites, $12{,}288$ links, $N_{\mathrm{spatial}} = 256$) and $4\times 10^3$ ($2{,}000$ sites, $24{,}000$ links, $N_{\mathrm{spatial}} = 500$) $D_4$ lattices for both the pure $K_3$ action ($w=1$) and the Symanzik-optimal mixed action ($w^*=2/3$).
+
+All startup structural unit tests on $4\times 8^3$ pass to machine precision: under a temporal-slice $\ZZ_3$ center flip $U_{t=0\to 1} \mapsto e^{2\pi i/3} U_{t=0\to 1}$, the $K_3$ and folded-plaquette actions are invariant to $|\Delta P_{K_3}| = 0.0$ and $|\Delta P_{\mathrm{pt}}| = 3.25\times 10^{-19}$, while both Polyakov operators transform with exact unit center charge ($|W_{90}' - e^{2\pi i/3} W_{90}| = 1.47\times 10^{-18}$, $|L_{6\text{-zig}}' - e^{2\pi i/3} L_{6\text{-zig}}| = 1.37\times 10^{-18}$). Local-versus-global staple consistency holds to $6.77\times 10^{-15}$ ($K_3$) and $2.22\times 10^{-15}$ ($\mathcal{P}_{\mathrm{pt}}$); the compiled C Cabibbo--Marinari kernel (\texttt{src/d4\_su3\_kernel.c}) agrees with the pure-NumPy staple reference to $1.83\times 10^{-15}$ at $w^*=2/3$ and preserves the mixed action under microcanonical overrelaxation to $6.94\times 10^{-18}$ (machine precision).
+
+We run $22$ independent hot-start production Markov chains ($400$ thermalization sweeps followed by $1{,}000$ measurement sweeps with $1$ heatbath $+$ $1$ overrelaxation update per sweep on $4\times 8^3$, extended to $600$ thermalization $+$ $1{,}200$ measurement sweeps at $\beta=3.90$ for $w=1$, and $350$ thermalization $+$ $800$ measurement sweeps on $4\times 10^3$; uncertainties via $20$-block leave-one-out jackknife). Peak couplings $\beta_c$ are extracted via quadratic interpolation around the maximum of $\chi_{W_{90}}$, with the conservative half-grid spacing $\pm 0.030$ reported as the uncertainty bracket (which dominates the smaller statistical peak-location error). Table~\ref{tab:qmc} and Figures~\ref{fig:qmc_trans}--\ref{fig:qmc_z3} summarize the non-perturbative transition:
+\begin{enumerate}
+  \item \textbf{Pure $K_3$ action ($w=1$, $4\times 8^3$):} For $\beta \le 3.42$, the system lies in the confined phase with $\langle|W_{90}|\rangle \in [0.0030, 0.0083]$, vanishing susceptibility $\chi_{W_{90}} \le 0.005$, $\ZZ_3$-isotropic phase alignment $\langle\cos 3\phi\rangle \approx 0$, and Binder cumulant $B_4 = 1 - \langle|W_{90}|^4\rangle/(3\langle|W_{90}|^2\rangle^2) \in [0.302, 0.342] \simeq \frac{1}{3}$ (the exact complex Gaussian limit). At $\beta = 3.460$, $B_4$ exhibits a finite-volume coexistence dip to $0.239 \pm 0.059$ ($<1/3$), followed at $\beta = 3.500$ by an $11.2\times$ jump in $\langle|W_{90}|\rangle$ to $0.0937 \pm 0.0036$, a $24.3\times$ susceptibility peak $\chi_{W_{90}} = 0.116 \pm 0.030$, real-time tunneling between two $\ZZ_3$ sectors during the chain, and sharp locking of $\langle\cos 3\phi\rangle$ to $+0.944 \pm 0.035$ (reaching $+0.998$ and $B_4 \to 0.660 \simeq \frac{2}{3}$ for $\beta \ge 3.68$). Independent deconfined chains spontaneously populate all three $\ZZ_3$ center rays ($0, \pm 2\pi/3$; Figure~\ref{fig:qmc_z3}(a)). Quadratic peak interpolation gives $\beta_c(4\times 8^3, w=1) = 3.515 \pm 0.030$ ($\beta_{\mathrm{cont},c} = 2\beta_c = 7.03 \pm 0.06$). The elementary $6$-path zigzag $\langle|L_{6\text{-zig}}|\rangle$ tracks $\langle|W_{90}|\rangle$ identically across the transition.
+  \item \textbf{Finite-volume check ($w=1$, $4\times 10^3$):} On the $1.95\times$ larger spatial volume ($N_{\mathrm{spatial}} = 500$ vs $256$), the peak location is unchanged at $\beta_c(4\times 10^3, w=1) = 3.514 \pm 0.030$ with higher peak susceptibility $\chi_{W_{90}} = 0.132 \pm 0.038$ ($1.14\times$ the $4\times 8^3$ peak, consistent within jackknife uncertainties). Crucially, on the confined side ($\beta=3.42$), $\langle|W_{90}|\rangle$ shrinks from $0.0083(2)$ to $0.0057(2)$---a ratio $0.68 \pm 0.03$ matching the exact $1/\sqrt{V_3}$ Gaussian scaling $\sqrt{256/500} = 0.716$---whereas on the deconfined side ($\beta=3.56$) it is volume-independent ($0.1273(20)$ vs $0.1279(12)$), confirming genuine spontaneous symmetry breaking.
+  \item \textbf{Symanzik-optimal mixed action ($w^*=2/3$, $4\times 8^3$):} The transition sharpens at $\beta = 3.660$, where $\langle|W_{90}|\rangle$ jumps $16.4\times$ from $0.0052(1)$ ($\beta=3.60$) to $0.0850(45)$, $\chi_{W_{90}}$ spikes $84.9\times$ to $0.152 \pm 0.053$, and $\langle\cos 3\phi\rangle$ jumps from $-0.003(17)$ to $+0.919(43)$ (and $+0.999$ at $\beta=4.05$), yielding $\beta_c(4\times 8^3, w^*=2/3) = 3.658 \pm 0.030$ ($\beta_{\mathrm{cont},c} = 7.32 \pm 0.06$). Independent deconfined $w^*=2/3$ chains ($\beta=3.70, 3.74, 3.80$) likewise spontaneously populate all three $\ZZ_3$ center rays ($-2\pi/3, +2\pi/3, 0$, respectively).
+  \item \textbf{Scale-matching cross-check with zero-temperature $D_4$ QMC~\cite{ErikssonC14}:} Under our exact continuum normalization $\beta = \frac{1}{2}\beta_{\mathrm{cont}} = 3\beta_{\mathrm{QMC,C14}}$ (where~\cite{ErikssonC14} uses $\beta_{\mathrm{QMC,C14}} \equiv 1/g_0^2$), the average plaquettes agree to four digits across independent QMC codes (e.g.\ at $w^*=2/3, \beta=3.90$: $\langle P_{K_3}\rangle = 0.5411(2)$ here vs $0.5409(2)$ on $8^4$ at $T=0$; at $w=1, \beta=3.60$: $0.5161$ interpolated vs $0.5159(2)$). Moreover, the observed deconfinement shift $\Delta\beta_c = \beta_c(w^*=2/3) - \beta_c(w=1) = +0.144 \pm 0.042$ matches the $T=0$ string-tension scale shift $\Delta\beta_{T=0} \approx +0.150$ reported in~\cite{ErikssonC14} (where $a_{\mathrm{coord}}^2\sigma = 0.1432(11)$ at $w=1, \beta=3.60$ matches $0.1411(12)$ at $w^*=2/3, \beta=3.75$). Inserting those $T=0$ string tensions into Proposition~\ref{prop:sy}~\eqref{eq:tc_scale} gives $T/\sqrt{\sigma} = 1/(4\sqrt{a_{\mathrm{coord}}^2\sigma}) = 0.661(3)$ at $\beta=3.60$ ($w=1$) and $0.666(3)$ at $\beta=3.75$ ($w^*=2/3$)---both sitting immediately above the continuum $\SU(3)$ deconfinement ratio $T_c/\sqrt{\sigma} = 0.629(3)$~\cite{Lucini2004,Boyd1996}---whereas $w^*=2/3, \beta=3.60$ gives $T/\sqrt{\sigma} = 0.301(3)$, squarely inside the confined phase.
+\end{enumerate}
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Representative 4D $D_4$ $\SU(3)$ finite-temperature QMC observables at $N_t=4$ across the $\ZZ_3$ deconfinement transition ($20$-block leave-one-out jackknife errors; full $22$-chain table in \texttt{artifacts/cycle16\_deconfinement\_qmc.json}).}
+  \label{tab:qmc}
+  \begin{tabular}{@{}llcccccc@{}}
+    \toprule
+    Ensemble & $\beta$ & $\langle P_{K_3}\rangle$ & $\langle|W_{90}|\rangle$ & $\chi_{W_{90}}$ & $B_4$ & $\langle\cos 3\phi\rangle$ & $\langle|L_{6\text{-zig}}|\rangle$ \\
+    \midrule
+    $4{\times}8^3,\; w=1$ & $3.100$ & $0.2829(2)$ & $0.0030(1)$ & $0.001(0)$ & $0.326(20)$ & $-0.035(26)$ & $0.0079(1)$ \\
+    $4{\times}8^3,\; w=1$ & $3.420$ & $0.4188(7)$ & $0.0083(2)$ & $0.005(0)$ & $0.342(21)$ & $+0.102(23)$ & $0.0117(3)$ \\
+    $4{\times}8^3,\; w=1$ & $3.460$ & $0.4583(7)$ & $0.0207(16)$ & $0.037(7)$ & $0.239(59)$ & $+0.316(61)$ & $0.0242(18)$ \\
+    $4{\times}8^3,\; w=1$ & $3.500$ & $0.4857(4)$ & $0.0937(36)$ & $\mathbf{0.116(30)}$ & $0.614(14)$ & $+0.944(35)$ & $0.1035(40)$ \\
+    $4{\times}8^3,\; w=1$ & $3.560$ & $0.5059(2)$ & $0.1273(20)$ & $0.063(9)$ & $0.647(3)$ & $+0.993(1)$ & $0.1390(21)$ \\
+    $4{\times}8^3,\; w=1$ & $3.680$ & $0.5346(2)$ & $0.1721(13)$ & $0.040(4)$ & $0.660(1)$ & $+0.998(0)$ & $0.1857(14)$ \\
+    $4{\times}8^3,\; w=1$ & $3.900$ & $0.5743(2)$ & $0.2219(24)$ & $0.082(25)$ & $0.659(2)$ & $+0.998(0)$ & $0.2366(26)$ \\
+    \midrule
+    $4{\times}10^3,\; w=1$ & $3.420$ & $0.4178(5)$ & $0.0057(2)$ & $0.004(0)$ & $0.315(26)$ & $+0.044(35)$ & $0.0081(2)$ \\
+    $4{\times}10^3,\; w=1$ & $3.460$ & $0.4582(5)$ & $0.0134(10)$ & $0.025(4)$ & $0.327(61)$ & $+0.172(60)$ & $0.0156(10)$ \\
+    $4{\times}10^3,\; w=1$ & $3.500$ & $0.4867(3)$ & $0.0935(30)$ & $\mathbf{0.132(38)}$ & $0.632(9)$ & $+0.987(3)$ & $0.1029(33)$ \\
+    $4{\times}10^3,\; w=1$ & $3.560$ & $0.5059(2)$ & $0.1279(12)$ & $0.058(8)$ & $0.657(1)$ & $+0.997(0)$ & $0.1396(14)$ \\
+    \midrule
+    $4{\times}8^3,\; w^*=\frac{2}{3}$ & $3.450$ & $0.2789(3)$ & $0.0030(1)$ & $0.001(0)$ & $0.325(20)$ & $+0.018(27)$ & $0.0076(1)$ \\
+    $4{\times}8^3,\; w^*=\frac{2}{3}$ & $3.600$ & $0.3622(10)$ & $0.0052(1)$ & $0.002(0)$ & $0.354(16)$ & $-0.003(17)$ & $0.0091(1)$ \\
+    $4{\times}8^3,\; w^*=\frac{2}{3}$ & $3.660$ & $0.4724(6)$ & $0.0850(45)$ & $\mathbf{0.152(53)}$ & $0.596(22)$ & $+0.919(43)$ & $0.0938(50)$ \\
+    $4{\times}8^3,\; w^*=\frac{2}{3}$ & $3.700$ & $0.4894(4)$ & $0.1175(27)$ & $0.075(13)$ & $0.641(5)$ & $+0.989(3)$ & $0.1286(30)$ \\
+    $4{\times}8^3,\; w^*=\frac{2}{3}$ & $3.800$ & $0.5186(2)$ & $0.1610(14)$ & $0.048(7)$ & $0.657(1)$ & $+0.997(0)$ & $0.1746(15)$ \\
+    $4{\times}8^3,\; w^*=\frac{2}{3}$ & $4.050$ & $0.5686(2)$ & $0.2284(15)$ & $0.058(7)$ & $0.661(1)$ & $+0.999(0)$ & $0.2436(16)$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_su3_deconfinement_transition.pdf}
+  \caption{(a)~Exact $90$-path OEIS~A002896 octahedral Polyakov-loop order parameter $\langle |W_{90}| \rangle$ (and elementary $6$-path zigzag $\langle |L_{6\text{-zig}}| \rangle$) across the $\SU(3)$ deconfinement transition at $N_t = 4$ for $w=1$ ($4\times 8^3$ and $4\times 10^3$) and $w^*=2/3$ ($4\times 8^3$). (b)~Polyakov susceptibility $\chi_{W_{90}}(\beta)$ showing sharp critical peaks at $\beta_c(N_t=4)$ and finite-volume growth from $N_s=8$ to $N_s=10$.}
+  \label{fig:qmc_trans}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_z3_center_breaking_mercedes.pdf}
+  \caption{(a)~Complex-plane scatter of the spatially averaged $90$-path octahedral Polyakov loop $W_{90}$ below and above $\beta_c(N_t=4)$ ($w=1$, $4\times 8^3$), displaying isotropic confinement around the origin for $\beta < \beta_c$ and spontaneous three-lobed $\ZZ_3$ center breaking aligned with $\arg W_{90} \in \{0, \pm 2\pi/3\}$ for $\beta > \beta_c$. (b)~$\ZZ_3$ phase alignment $\langle \cos(3\arg W_{90})\rangle$ and Binder cumulant $B_4(\beta)$ across the transition.}
+  \label{fig:qmc_z3}
+\end{figure}
+
+\section{Formal Verification Summary and Limitations}
+\label{sec:formal}
+
+Table~\ref{tab:formal} summarizes the $10$ machine-checked, direct-provenance Lean~4.36.0 theorems in \texttt{lean/\allowbreak D4FiniteTemp\allowbreak GluonPlasma\allowbreak And\allowbreak Deconfinement.lean} and their corresponding AST-audited zero-float SymPy certificates (\texttt{src/\allowbreak verify\_\allowbreak zero\_\allowbreak float.py}). Every matrix in \texttt{thm05}--\texttt{thm06} (\texttt{matBA}, \texttt{matM0}, \texttt{matMOO0}, and the on-shell Taylor blocks $M_2, M_4, M_6$) is computed directly inside Lean from \texttt{d4PosRoots} and \texttt{k3Loops} (zero precomputed Taylor tables), verifying the exact $8\times 8$ integer optical inverse $M_{OO,0} K_{\mathrm{opt}} = 216 I_8$, the explicit $3\times 3$ unisolvent degree-$6$ $O_h$ Vandermonde determinant, vanishing transverse $S_4$, zero birefringence in $S_6$, and exact $5/8$ optical screening across all $6$ integer Pythagorean quadruples; \texttt{cert\_05} establishes the identical relation symbolically over $\QQ[n_1,n_2,n_3]/\allowbreak(n_1^2+n_2^2+n_3^2-1)$ for all $\hat{n}\in S^2$, and \texttt{cert\_07}--\texttt{cert\_08} verify the continuum $\zeta(2k)$ and polylogarithm $\mathrm{Li}_{2k}$ thermal integrals.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{5pt}
+  \caption{Summary of the $10$ direct-provenance Lean~4.36.0 theorems and matching AST-audited zero-float SymPy certificates.}
+  \label{tab:formal}
+  \begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{12.0cm}@{}}
+    \toprule
+    Lean Theorem & SymPy Cert & Core Mathematical Statement Verified \\
+    \midrule
+    \texttt{thm01} & \texttt{cert\_01} & $24 = 6+6+12$ $D_4$ root split, alternating $A_3^{(0)}\sqcup A_3^{(1)}$, even $N_t$, $2$ shared $A_3^{(1)}$ sites \\
+    \texttt{thm02} & \texttt{cert\_02} & OEIS A002896 ($6,90,1860,44730$) and $O_h$ ($|O_h|=48$) split $\mathbf{6}_{\mathrm{oct}} = A_1^+\oplus E^+\oplus T_1^-$ \\
+    \texttt{thm03} & \texttt{cert\_03} & Exact $\ZZ_N$ winding $0$ on $32\,K_3$ + $72\,\mathcal{P}_{\mathrm{pt}}$, charge $+1$ Polyakov, all-$q$ $H_{\mathrm{pt}}(q) \equiv 3 H_{K_3}(q)$ \\
+    \texttt{thm04} & \texttt{cert\_04} & Universal direct-from-roots $S_2=S_4=0$, $S_6=72(r^2 e_2 - e_3)\ge 0$, scalar $\langle a_5\rangle = \frac{1}{315}$ \\
+    \texttt{thm05} & \texttt{cert\_05} & Direct-from-roots $12{\times}12\to 4{\times}4$ Schur complement: $5/8$ optical screening, zero birefringence ($6$ quads in Lean; universal $S^2$ in SymPy) \\
+    \texttt{thm06} & \texttt{cert\_06} & Zero-mode optical spectrum $\{0^4, 36^8\}$ from \texttt{k3Loops}, $(\pi,\pi,\pi,\pi)$ equivalence, $\det'_{\mathrm{opt}} = 36^8$ \\
+    \texttt{thm07} & \texttt{cert\_07} & First-principles $\ZZ^4$ Symanzik $1{\times}2$ $K^{\mathrm{Sym}}$ ($a_3=0$, $(3,4,0)/5$ birefringence, $O_h$ trace $\langle a_5\rangle=\frac{131}{60480}$ in Lean; $\zeta(2k)$ SB laws in SymPy) \\
+    \texttt{thm08} & \texttt{cert\_08} & Universal Bernoulli $B_4, B_6, B_8$ identities (Lean) and Weiss--GPY $\mathrm{Li}_{2k}$ law $-\frac{\pi^4(2+4u+3u^2)}{105 N_t^4}$ (SymPy) \\
+    \texttt{thm09} & \texttt{cert\_09} & Svetitsky--Yaffe 3D FCC coordination $z_{\mathrm{FCC}}=12$ (mult.\ $2$) and $\sqrt{2}$ scale law~\eqref{eq:tc_scale} \\
+    \texttt{thm10} & \texttt{cert\_10} & Master Lean conjunction package and AST zero-float self-audit \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Limitations and Outlook.}
+(1)~The thermodynamic laws of Theorems~\ref{thm:screening}--\ref{thm:gpy} are exact at one-loop (free gluon plasma / perturbative background) order; two-loop $O(g^2)$ finite-temperature corrections on $D_4$ (where $w=1$ and $w^*=2/3$ separate at $O(g^2 a^2)$) remain an attractive next target.
+(2)~Our non-perturbative $\SU(3)$ QMC focuses on $N_t = 4$ with spatial volumes $N_s = 8$ and $N_s = 10$ to demonstrate sharp $\ZZ_3$ center breaking and locate $\beta_c(N_t=4)$ for both $w=1$ and $w^*=2/3$; quantitative finite-size scaling of the first-order susceptibility divergence ($\chi_{\max} \propto V_3$, where our single-point $N_s=10/8$ peak ratio $1.14 \pm 0.44$ has large critical-point uncertainty) requires multi-histogram reweighting across larger spatial volumes $N_s \in \{12,16,20\}$, and full continuum extrapolation of $T_c/\sqrt{\sigma}$ (benchmark $0.629(3)$~\cite{Lucini2004,Boyd1996}) requires finer temporal extents $N_t = 6, 8$ with dedicated $T=0$ string-tension ensembles matched directly at $\beta_c(N_t)$.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Four-dimensional $D_4$ lattice Yang--Mills theory exhibits an unexpectedly clean finite-temperature structure: alternating 3D FCC slices quantize $N_t$ to even integers with OEIS~A002896 octahedral zigzag Polyakov loops carrying exact $\ZZ_N$ center charge, while exact integration of the $8$ optical link modes eliminates $62.5\%$ ($5/8$) of the $O(a^4|\vec{k}|^5)$ scalar dispersion artifact and suppresses gluon birefringence identically to zero across all propagation directions. Using strictly $3$-link $K_3$ triangles, the one-loop $D_4$ gluon plasma beats tree-level Symanzik $1\times 2$ on $\ZZ^4$ both in Stefan--Boltzmann accuracy ($-\frac{\pi^4}{35 N_t^4}$ vs $-\frac{131\pi^4}{2520 N_t^4}$) and in polarization isotropy, obeys a closed-form Bernoulli Weiss--GPY potential with $<0.68\%$ error at $N_t=4$ ($<1.16\%$ asymptotically), and displays crisp spontaneous $\ZZ_3$ deconfinement in 4D $\SU(3)$ Monte Carlo simulations at $\beta_c(N_t=4,w=1)=3.515(30)$ and $\beta_c(N_t=4,w^*=2/3)=3.658(30)$.
+
+\begin{thebibliography}{99}
+\bibitem{Celmaster1982} W.~Celmaster, \emph{Gauge theories on the body-centered hypercubic lattice}, Phys.\ Rev.\ D \textbf{26}, 2955 (1982).
+\bibitem{Celmaster1984} W.~Celmaster, \emph{Evidence for improved scaling of $\SU(2)$ gauge theory on a body-centered hypercubic lattice}, Phys.\ Rev.\ Lett.\ \textbf{52}, 403 (1984).
+\bibitem{Neuberger1987} H.~Neuberger, \emph{Vector mesons on the $F_4$ lattice}, Phys.\ Lett.\ B \textbf{199}, 536 (1987).
+\bibitem{Weiss1981} N.~Weiss, \emph{Effective potential for the order parameter of gauge theories at finite temperature}, Phys.\ Rev.\ D \textbf{24}, 475 (1981).
+\bibitem{GPY1981} D.~J.~Gross, R.~D.~Pisarski, and L.~G.~Yaffe, \emph{QCD and instantons at finite temperature}, Rev.\ Mod.\ Phys.\ \textbf{53}, 43 (1981).
+\bibitem{SvetitskyYaffe1982} B.~Svetitsky and L.~G.~Yaffe, \emph{Critical behavior at finite-temperature confinement transitions}, Nucl.\ Phys.\ B \textbf{210}, 423 (1982).
+\bibitem{Beinlich1996} B.~Beinlich, F.~Karsch, and E.~Laermann, \emph{Improved actions for QCD thermodynamics on the lattice}, Nucl.\ Phys.\ B \textbf{462}, 415 (1996).
+\bibitem{Boyd1996} G.~Boyd et al., \emph{Thermodynamics of $\SU(3)$ lattice gauge theory}, Nucl.\ Phys.\ B \textbf{469}, 419 (1996).
+\bibitem{Lucini2004} B.~Lucini, M.~Teper, and U.~Wenger, \emph{The high temperature phase transition in $\SU(N)$ gauge theories}, JHEP \textbf{01}, 061 (2004).
+\bibitem{CabibboMarinari1982} N.~Cabibbo and E.~Marinari, \emph{A new method for updating $\SU(N)$ matrices in computer simulations of gauge theories}, Phys.\ Lett.\ B \textbf{119}, 387 (1982).
+\bibitem{KennedyPendleton1985} A.~D.~Kennedy and B.~J.~Pendleton, \emph{Improved heatbath method for Monte Carlo calculations in lattice gauge theories}, Phys.\ Lett.\ B \textbf{156}, 393 (1985).
+\bibitem{ErikssonC13} L.~Eriksson, \emph{Exact Balaban $B_2$ Fluctuation Gap, $W(F_4)$ Transverse Isotropy, and Scale-Matched Glueball QMC on 4D $D_4$}, AIRR.SCIENCE \texttt{ARR-2026-7F4W67VFQW9MS81Q} (2026).
+\bibitem{ErikssonC14} L.~Eriksson, \emph{Exact Multi-Step ($b=4$) Balaban RG Effective Action and Fluctuation Gap, All-Scale $b=2^n$ Spectral Dominance, Acoustic/Optical One-Loop Tadpole Decomposition, Exact $O_h$ Planar $2^{++}$ Glueball Algebra, and Non-Perturbative $L=8$ $\SU(3)$ QMC on Four-Dimensional $D_4$}, AIRR.SCIENCE \texttt{ARR-2026-2VBGTMYR9T8PPBB5} (2026).
+\bibitem{ErikssonC15} L.~Eriksson, \emph{Exact $O(a^4)$-Isotropic Clover Field Strength, Topological Charge, and BPST Instanton Action on 4D $D_4$}, AIRR.SCIENCE \texttt{ARR-2026-3W6P35E7QP93TV2F} (2026).
+\end{thebibliography}
+
+\end{document}
